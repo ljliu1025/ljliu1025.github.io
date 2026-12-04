@@ -288,3 +288,16 @@ body.dark .metrics-compact>div{background:var(--wash)!important}
 body.dark .metrics-compact b{color:var(--ink)}
 #contact .academic-links{margin-top:12px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:22px}.hero .portrait-wrap{grid-row:1;max-width:260px;justify-self:center}.hero p{font-size:15px}.academic-links a{font-size:15px}}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
