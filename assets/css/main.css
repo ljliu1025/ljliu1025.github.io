@@ -288,3 +288,30 @@ body.dark .metrics-compact>div{background:var(--wash)!important}
 body.dark .metrics-compact b{color:var(--ink)}
 #contact .academic-links{margin-top:12px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:22px}.hero .portrait-wrap{grid-row:1;max-width:260px;justify-self:center}.hero p{font-size:15px}.academic-links a{font-size:15px}}
+
+.site-header {
+  padding: 40px 0 20px;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent, #ccc);
+}
+.header-text h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-family: 'Newsreader', serif;
+}
+.header-subtitle {
+  margin: 6px 0 0;
+  color: var(--text-muted, #666);
+  font-size: 1rem;
+}
