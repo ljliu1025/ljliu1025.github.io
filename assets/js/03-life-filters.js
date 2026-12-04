@@ -1,0 +1,1 @@
+document.querySelectorAll('.life-filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.life-filters button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.life-group').forEach(g=>g.hidden=b.dataset.filter!=='all'&&g.dataset.group!==b.dataset.filter);}));
