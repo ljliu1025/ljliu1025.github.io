@@ -1,0 +1,10 @@
+title: "Luojie Liu | Academic Homepage"
+url: "https://ljliu1025.github.io"
+baseurl: ""
+markdown: kramdown
+exclude:
+  - scripts
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - MIGRATION.md

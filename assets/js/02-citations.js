@@ -1,0 +1,1 @@
+document.querySelectorAll('.bib-copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.bib);alert(document.documentElement.lang==='zh-CN'?'引用已复制':'Citation copied')}catch(e){window.prompt('BibTeX',b.dataset.bib)}});
