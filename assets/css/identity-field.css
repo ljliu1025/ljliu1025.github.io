@@ -97,3 +97,85 @@ main > #contact{
  .ll-intro + main > .hero{margin-top:8px}
  main > #contact{padding:10px 0 12px}
 }
+
+
+
+/* V7: tighter bookends, artistic title treatment, and side transparency gradient. */
+.ll-intro,.ll-footer{
+  width:100%;min-width:0;max-width:none;margin-inline:0;border-radius:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.70) 0%,rgba(0,0,0,.82) 14%,rgba(0,0,0,1) 33%,rgba(0,0,0,1) 67%,rgba(0,0,0,.82) 86%,rgba(0,0,0,.70) 100%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,.70) 0%,rgba(0,0,0,.82) 14%,rgba(0,0,0,1) 33%,rgba(0,0,0,1) 67%,rgba(0,0,0,.82) 86%,rgba(0,0,0,.70) 100%);
+}
+.ll-intro{
+  height:clamp(86px,9.6vh,118px);
+  height:clamp(86px,9.6svh,118px);
+  min-height:0;margin:0;border-inline:0;
+}
+.ll-intro-copy{
+  padding:3px 12px 4px;max-width:100%;isolation:isolate;
+}
+.ll-intro-copy::before{
+  content:"";position:absolute;inset:-6px -24px;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at center,var(--ll-shadow) 0%,transparent 72%);
+  opacity:.58;
+}
+.ll-title{
+  font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
+  font-style:italic;font-weight:700;
+  font-size:clamp(31px,3.7vw,48px);line-height:.94;
+  margin:0;letter-spacing:-.028em;white-space:nowrap;
+  color:rgb(50,44,54);
+  text-shadow:0 0 12px var(--ll-shadow),0 0 22px var(--ll-shadow),0 1px 0 rgba(255,255,255,.3);
+}
+html[lang=zh-CN] .ll-title{
+  font-family:"KaiTi","STKaiti","Noto Serif SC","Songti SC",serif;
+  font-style:normal;letter-spacing:-.02em;
+}
+.ll-intro-copy p{
+  font-size:clamp(11px,1.05vw,15px);line-height:1.18;
+  margin:2px 0 0;color:var(--muted,#625c67);
+}
+.ll-intro + main > .hero{margin-top:8px}
+
+.ll-footer{margin:0;border-inline:0;position:relative;z-index:1}
+.ll-signature{
+  height:clamp(90px,11vh,136px);
+  height:clamp(90px,11svh,136px);
+  min-height:0;
+}
+.ll-signature-fallback{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2.4vw;
+}
+.ll-signature-fallback span{
+  font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
+  font-style:italic;font-weight:700;letter-spacing:.005em;
+  font-size:clamp(28px,5.8vw,76px);line-height:1;
+}
+.ll-signature-fallback svg{
+  width:clamp(38px,8vw,90px);height:auto;min-width:0;
+}
+
+/* Tighten the neighborhood around Let's connect. */
+main > #life{padding-bottom:6px}
+#life .life-group:last-child{margin-bottom:0}
+main > #contact{
+  padding:6px 0 6px;
+  margin:0;border:0;min-height:0;
+}
+#contact h2{margin:0 0 4px;min-height:0;padding-right:0}
+#contact > p{margin:0;line-height:1.38}
+#contact .academic-links{margin-top:6px;padding-top:6px;gap:8px 18px}
+
+/* Keep mobile compact but readable. */
+@media(max-width:600px){
+  .ll-intro{height:90px;min-height:0}
+  .ll-intro-copy{padding:4px 8px}
+  .ll-title{font-size:clamp(28px,8.8vw,39px)}
+  .ll-intro-copy p{font-size:12px}
+  .ll-signature{height:96px;min-height:0}
+  .ll-signature-fallback span{font-size:8vw}
+  .ll-signature-fallback svg{width:14vw}
+  .ll-intro + main > .hero{margin-top:6px}
+  main > #life{padding-bottom:4px}
+  main > #contact{padding:6px 0}
+}

@@ -173,10 +173,10 @@
       const mask=document.createElement("canvas");mask.width=this.w;mask.height=this.h;
       const m=mask.getContext("2d");
       m.fillStyle="#fff";
-      const maxH=this.h*.74, icon=Math.min(this.w*.17,maxH);
-      const gap=Math.max(8,this.w*.035), avail=this.w*.92-icon-gap;
-      let fontSize=Math.min(this.h*.72,this.w*.16);
-      const font=()=>`700 ${fontSize}px "DM Sans", Arial, sans-serif`;
+      const maxH=this.h*.68, icon=Math.min(this.w*.16,maxH);
+      const gap=Math.max(8,this.w*.028), avail=this.w*.92-icon-gap;
+      let fontSize=Math.min(this.h*.60,this.w*.15);
+      const font=()=>`italic 700 ${fontSize}px "Palatino Linotype", "Book Antiqua", Georgia, serif`;
       m.font=font();
       const measured=m.measureText("Luojie Liu").width;
       if(measured>avail){fontSize*=avail/measured;m.font=font();}
