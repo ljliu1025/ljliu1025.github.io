@@ -30,55 +30,70 @@ body.dark .ll-field,body.dark .ll-footer{
 .ll-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
 .ll-intro-copy{position:relative;z-index:1;text-align:center;padding:36px 24px;pointer-events:none;
  text-shadow:0 0 12px var(--ll-shadow),0 0 24px var(--ll-shadow),0 0 4px var(--ll-shadow)}
-.ll-eyebrow{font:500 10px/1.4 'DM Sans',sans-serif;letter-spacing:.24em;color:var(--muted,#625c67)}
 .ll-title{font:700 clamp(48px,8vw,112px)/1.03 'DM Sans','Noto Sans SC',sans-serif;letter-spacing:-.065em;margin:14px 0}
 html[lang=zh-CN] .ll-title{font-family:'Noto Sans SC',sans-serif;letter-spacing:-.045em}
 .ll-intro-copy p{font-size:clamp(15px,1.7vw,21px);color:var(--muted,#625c67);margin:12px 0 23px}
-.ll-enter{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line,#e8e2eb);border-radius:30px;padding:8px 17px;font-size:12px;color:var(--ink,#29252c);background:var(--paper,#fff)}
-.ll-enter:hover{background:var(--wash,#faf5ff);text-decoration:none}
-.ll-caption{position:absolute;z-index:1;bottom:18px;left:clamp(18px,4vw,64px);right:clamp(18px,4vw,64px);display:flex;justify-content:space-between;gap:12px;color:var(--muted,#625c67);font:10px/1.4 'DM Sans','Noto Sans SC',sans-serif;letter-spacing:.12em;pointer-events:none}
 .ll-signature{height:clamp(180px,26vw,390px)}
 .ll-footer{margin-top:36px;position:relative;z-index:1}
 .ll-signature-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3vw;font:700 clamp(32px,9vw,140px)/1 'DM Sans',Arial,sans-serif;letter-spacing:-.065em;color:rgb(var(--ll-dot))}
 .ll-signature-fallback svg{width:clamp(54px,14vw,195px);height:auto}
 .ll-signature.ll-ready .ll-signature-fallback{visibility:hidden}
-.ll-footer-line{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line,#e8e2eb);padding:16px clamp(18px,4vw,64px);font-size:12px;color:var(--muted,#625c67)}
-.ll-footer-line a{color:inherit}
-@media(max-width:600px){.ll-intro{height:420px}.ll-caption{font-size:9px;letter-spacing:.04em;bottom:12px}.ll-intro-copy{padding:20px 14px}.ll-signature{height:190px}}
+@media(max-width:600px){.ll-intro{height:420px}.ll-intro-copy{padding:20px 14px}.ll-signature{height:190px}}
 
 .ll-footer .ll-field{background:transparent}
-.ll-footer-line{background:var(--paper,#fff)}
 
-/* V5: full-width, shallow identity banners.
-   Height is one quarter of the visible screen; mobile minimum protects typography. */
+/* V6: compact, full-width bookends. Only the name and tagline remain above.
+   Canvas animation and theme tokens are unchanged. */
 .ll-intro,.ll-footer{
  width:100%;min-width:0;max-width:none;margin-inline:0;
  border-radius:0;overflow:hidden;
 }
 .ll-intro{
- height:25vh;height:25svh;min-height:210px;
- margin-top:0;border-inline:0;
+ height:clamp(106px,12vh,150px);
+ height:clamp(106px,12svh,150px);
+ min-height:0;margin:0;border-inline:0;
 }
-.ll-footer{margin-top:36px;margin-bottom:0;border-inline:0}
-.ll-signature{height:25vh;height:25svh;min-height:150px}
-.ll-intro-copy{padding:12px 18px;max-width:100%;isolation:isolate}
+.ll-intro-copy{
+ padding:8px 14px;max-width:100%;isolation:isolate;
+}
 .ll-intro-copy::before{
- content:"";position:absolute;inset:-8px -30px;z-index:-1;pointer-events:none;
- background:radial-gradient(ellipse at center,var(--ll-shadow) 0%,transparent 72%);opacity:.72;
+ content:"";position:absolute;inset:-5px -20px;z-index:-1;
+ pointer-events:none;
+ background:radial-gradient(ellipse at center,var(--ll-shadow) 0%,transparent 72%);
+ opacity:.72;
 }
-.ll-title{font-size:clamp(36px,5.2vw,76px);line-height:1.02;margin:7px 0;letter-spacing:-.055em;white-space:nowrap}
-.ll-eyebrow{font-size:10px;letter-spacing:.16em}
-.ll-intro-copy p{font-size:clamp(13px,1.4vw,17px);margin:6px 0 10px}
-.ll-enter{padding:5px 13px;font-size:11px}
-.ll-caption{left:clamp(14px,4vw,64px);right:clamp(14px,4vw,64px);bottom:9px;gap:8px;font-size:9px;letter-spacing:.08em}
-.ll-signature-fallback{font-size:min(9vw,12svh);gap:3vw}
-.ll-signature-fallback svg{width:min(16vw,16svh);min-width:0}
-.ll-footer-line{padding:10px clamp(18px,4vw,64px);font-size:11px}
+.ll-title{
+ font-size:clamp(32px,4vw,54px);line-height:1.04;
+ margin:0;letter-spacing:-.055em;white-space:nowrap;
+}
+.ll-intro-copy p{
+ font-size:clamp(13px,1.25vw,17px);line-height:1.35;margin:6px 0 0;
+}
+.ll-intro + main > .hero{margin-top:10px}
+.ll-footer{margin:0;border-inline:0}
+.ll-signature{
+ height:clamp(112px,14vh,170px);
+ height:clamp(112px,14svh,170px);
+ min-height:0;
+}
+.ll-signature-fallback{font-size:clamp(29px,6vw,88px);gap:3vw}
+.ll-signature-fallback svg{width:clamp(45px,10vw,110px);min-width:0}
+/* Tighten only the two adjacent sections, without changing their content. */
+main > #life{padding-bottom:12px}
+#life .life-group:last-child{margin-bottom:0}
+main > #contact{
+ padding:12px 0 12px;
+ margin:0;border:0;min-height:0;
+}
+#contact h2{margin:0 0 6px;min-height:0;padding-right:0}
+#contact > p{margin:0;line-height:1.5}
+#contact .academic-links{margin-top:8px;padding-top:8px;gap:8px 20px}
 @media(max-width:600px){
- .ll-intro{min-height:220px}
- .ll-title{font-size:clamp(32px,9vw,48px)}
- .ll-eyebrow{font-size:8px;letter-spacing:.1em}
- .ll-caption{font-size:8px;letter-spacing:0}
- .ll-signature{min-height:150px}
- .ll-signature-fallback{font-size:10vw}
+ .ll-intro{height:108px;min-height:0}
+ .ll-title{font-size:clamp(30px,8.5vw,42px)}
+ .ll-intro-copy{padding:8px 10px}
+ .ll-signature{height:112px;min-height:0}
+ .ll-signature-fallback{font-size:9vw}
+ .ll-intro + main > .hero{margin-top:8px}
+ main > #contact{padding:10px 0 12px}
 }
