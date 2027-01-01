@@ -1,181 +1,113 @@
-/* Identity bookends: Pastel Aero by day, Starlight by night.
-   The Canvas renderer reads these RGB triplets via getComputedStyle. */
-.ll-field,.ll-footer{
- --ll-gain:.84;
- --ll-idle:116,91,143;
- --ll-wave:105,61,148;
- --ll-wave-alt:167,65,116;
- --ll-dot:121,92,156;
- --ll-glint:130,87,179;
- --ll-shadow:#fcf7fc;
- --ll-bg:linear-gradient(116deg,#fff9f5 0%,#f7efff 46%,#fdf4fa 78%,#fff8eb 100%);
- background:var(--ll-bg);color:var(--ink,#29252c);
+/* Shared canvas colours. The motto uses the body typeface. The signature stays in English. */
+.ll-field {
+  --ll-gain: .9;
+  --ll-idle: 116,91,143;
+  --ll-wave: 105,61,148;
+  --ll-wave-alt: 167,65,116;
+  --ll-dot: 115,82,149;
+  --ll-glint: 130,87,179;
+  --ll-glow: #fcf7fc;
+  --ll-bg: linear-gradient(116deg,#fff9f5 0%,#f5eaff 46%,#fdf4fa 78%,#fff8eb 100%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: pan-y;
+  outline-offset: -4px;
 }
-body.dark .ll-field,body.dark .ll-footer{
- --ll-gain:1;
- --ll-idle:184,159,209;
- --ll-wave:228,203,255;
- --ll-wave-alt:255,185,208;
- --ll-dot:188,165,217;
- --ll-glint:247,219,177;
- --ll-shadow:#302a35;
- --ll-bg:radial-gradient(ellipse at 12% 25%,#40334b 0,transparent 58%),radial-gradient(ellipse at 87% 75%,#33384d 0,transparent 62%),#242128;
+body.dark .ll-field {
+  --ll-gain: 1;
+  --ll-idle: 184,159,209;
+  --ll-wave: 228,203,255;
+  --ll-wave-alt: 255,185,208;
+  --ll-dot: 200,179,230;
+  --ll-glint: 247,219,177;
+  --ll-glow: #302a35;
+  --ll-bg: radial-gradient(ellipse at 12% 25%,#40334b 0,transparent 58%),
+           radial-gradient(ellipse at 87% 75%,#33384d 0,transparent 62%),#2d2733;
 }
-.ll-intro{border-bottom:1px solid var(--line,#e8e2eb)}
-.ll-footer{border-top:1px solid var(--line,#e8e2eb)}
+.ll-field:focus-visible {outline: 2px solid var(--accent)}
+.ll-field::before, .ll-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+.ll-field::before {content: ""; background: var(--ll-bg); z-index: -1}
+.ll-intro {
+  display: grid;
+  place-items: center;
+  height: clamp(81.7px,9.12vh,112.1px);
+  height: clamp(81.7px,9.12svh,112.1px);
+  border: 0;
+}
+/* Only the wash and interactive glyphs fade. The motto always stays opaque. */
+.ll-intro::before, .ll-intro .ll-canvas {
+  --fade: linear-gradient(to bottom, transparent, rgb(0 0 0 / .18) 12%, rgb(0 0 0 / .74) 31%,
+            #000 50%, rgb(0 0 0 / .74) 69%, rgb(0 0 0 / .18) 88%, transparent);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+.ll-title {
+  position: relative;
+  text-align: center;
+  margin: 0;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(17.1px, 5.5575vw, 33.25px);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  pointer-events: none;
+  text-shadow: 0 1px 4px var(--ll-glow), 0 0 12px var(--ll-glow);
+}
+html[lang=zh-CN] .ll-title {font-size: clamp(21.85px, 6.08vw, 31.35px); letter-spacing: .06em}
+.ll-title::before {
+  content: "";
+  position: absolute;
+  inset: -5px -22px;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, var(--ll-glow) 15%, transparent 73%);
+}
+.ll-intro + main > .hero {margin-top: 4px}
 
-.ll-field{position:relative;isolation:isolate;overflow:hidden;touch-action:pan-y;outline-offset:-5px}
-.ll-field:focus-visible{outline:1px solid var(--accent,#8c2864)}
-.ll-intro{height:clamp(390px,47vw,590px);display:grid;place-items:center}
-.ll-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
-.ll-intro-copy{position:relative;z-index:1;text-align:center;padding:36px 24px;pointer-events:none;
- text-shadow:0 0 12px var(--ll-shadow),0 0 24px var(--ll-shadow),0 0 4px var(--ll-shadow)}
-.ll-title{font:700 clamp(48px,8vw,112px)/1.03 'DM Sans','Noto Sans SC',sans-serif;letter-spacing:-.065em;margin:14px 0}
-html[lang=zh-CN] .ll-title{font-family:'Noto Sans SC',sans-serif;letter-spacing:-.045em}
-.ll-intro-copy p{font-size:clamp(15px,1.7vw,21px);color:var(--muted,#625c67);margin:12px 0 23px}
-.ll-signature{height:clamp(180px,26vw,390px)}
-.ll-footer{margin-top:36px;position:relative;z-index:1}
-.ll-signature-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3vw;font:700 clamp(32px,9vw,140px)/1 'DM Sans',Arial,sans-serif;letter-spacing:-.065em;color:rgb(var(--ll-dot))}
-.ll-signature-fallback svg{width:clamp(54px,14vw,195px);height:auto}
-.ll-signature.ll-ready .ll-signature-fallback{visibility:hidden}
-@media(max-width:600px){.ll-intro{height:420px}.ll-intro-copy{padding:20px 14px}.ll-signature{height:190px}}
+.ll-footer {margin: 0; border: 0; position: relative; z-index: 1}
+/* 1.2 × the original clamp(90px, 11svh, 136px). */
+.ll-signature {
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
+  height: clamp(108px,13.2vh,163.2px);
+  height: clamp(108px,13.2svh,163.2px);
+  font-weight: 700;
+}
+.ll-signature::before {
+  -webkit-mask-image: linear-gradient(to bottom,transparent,#000 36%);
+  mask-image: linear-gradient(to bottom,transparent,#000 36%);
+}
+.ll-signature-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(2vw,26px);
+  color: rgb(var(--ll-dot));
+  font-size: clamp(28px, 8vw, 76px);
+  line-height: 1;
+}
+.ll-signature-fallback svg {width: clamp(38px,12vw,86px); height: auto}
+.ll-ready .ll-signature-fallback {visibility: hidden}
 
-.ll-footer .ll-field{background:transparent}
-
-/* V6: compact, full-width bookends. Only the name and tagline remain above.
-   Canvas animation and theme tokens are unchanged. */
-.ll-intro,.ll-footer{
- width:100%;min-width:0;max-width:none;margin-inline:0;
- border-radius:0;overflow:hidden;
-}
-.ll-intro{
- height:clamp(106px,12vh,150px);
- height:clamp(106px,12svh,150px);
- min-height:0;margin:0;border-inline:0;
-}
-.ll-intro-copy{
- padding:8px 14px;max-width:100%;isolation:isolate;
-}
-.ll-intro-copy::before{
- content:"";position:absolute;inset:-5px -20px;z-index:-1;
- pointer-events:none;
- background:radial-gradient(ellipse at center,var(--ll-shadow) 0%,transparent 72%);
- opacity:.72;
-}
-.ll-title{
- font-size:clamp(32px,4vw,54px);line-height:1.04;
- margin:0;letter-spacing:-.055em;white-space:nowrap;
-}
-.ll-intro-copy p{
- font-size:clamp(13px,1.25vw,17px);line-height:1.35;margin:6px 0 0;
-}
-.ll-intro + main > .hero{margin-top:10px}
-.ll-footer{margin:0;border-inline:0}
-.ll-signature{
- height:clamp(112px,14vh,170px);
- height:clamp(112px,14svh,170px);
- min-height:0;
-}
-.ll-signature-fallback{font-size:clamp(29px,6vw,88px);gap:3vw}
-.ll-signature-fallback svg{width:clamp(45px,10vw,110px);min-width:0}
-/* Tighten only the two adjacent sections, without changing their content. */
-main > #life{padding-bottom:12px}
-#life .life-group:last-child{margin-bottom:0}
-main > #contact{
- padding:12px 0 12px;
- margin:0;border:0;min-height:0;
-}
-#contact h2{margin:0 0 6px;min-height:0;padding-right:0}
-#contact > p{margin:0;line-height:1.5}
-#contact .academic-links{margin-top:8px;padding-top:8px;gap:8px 20px}
-@media(max-width:600px){
- .ll-intro{height:108px;min-height:0}
- .ll-title{font-size:clamp(30px,8.5vw,42px)}
- .ll-intro-copy{padding:8px 10px}
- .ll-signature{height:112px;min-height:0}
- .ll-signature-fallback{font-size:9vw}
- .ll-intro + main > .hero{margin-top:8px}
- main > #contact{padding:10px 0 12px}
-}
-
-
-
-/* V7: tighter bookends, artistic title treatment, and side transparency gradient. */
-.ll-intro,.ll-footer{
-  width:100%;min-width:0;max-width:none;margin-inline:0;border-radius:0;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.70) 0%,rgba(0,0,0,.82) 14%,rgba(0,0,0,1) 33%,rgba(0,0,0,1) 67%,rgba(0,0,0,.82) 86%,rgba(0,0,0,.70) 100%);
-  mask-image:linear-gradient(90deg,rgba(0,0,0,.70) 0%,rgba(0,0,0,.82) 14%,rgba(0,0,0,1) 33%,rgba(0,0,0,1) 67%,rgba(0,0,0,.82) 86%,rgba(0,0,0,.70) 100%);
-}
-.ll-intro{
-  height:clamp(86px,9.6vh,118px);
-  height:clamp(86px,9.6svh,118px);
-  min-height:0;margin:0;border-inline:0;
-}
-.ll-intro-copy{
-  padding:3px 12px 4px;max-width:100%;isolation:isolate;
-}
-.ll-intro-copy::before{
-  content:"";position:absolute;inset:-6px -24px;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at center,var(--ll-shadow) 0%,transparent 72%);
-  opacity:.58;
-}
-.ll-title{
-  font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
-  font-style:italic;font-weight:700;
-  font-size:clamp(31px,3.7vw,48px);line-height:.94;
-  margin:0;letter-spacing:-.028em;white-space:nowrap;
-  color:rgb(50,44,54);
-  text-shadow:0 0 12px var(--ll-shadow),0 0 22px var(--ll-shadow),0 1px 0 rgba(255,255,255,.3);
-}
-html[lang=zh-CN] .ll-title{
-  font-family:"KaiTi","STKaiti","Noto Serif SC","Songti SC",serif;
-  font-style:normal;letter-spacing:-.02em;
-}
-.ll-intro-copy p{
-  font-size:clamp(11px,1.05vw,15px);line-height:1.18;
-  margin:2px 0 0;color:var(--muted,#625c67);
-}
-.ll-intro + main > .hero{margin-top:8px}
-
-.ll-footer{margin:0;border-inline:0;position:relative;z-index:1}
-.ll-signature{
-  height:clamp(90px,11vh,136px);
-  height:clamp(90px,11svh,136px);
-  min-height:0;
-}
-.ll-signature-fallback{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2.4vw;
-}
-.ll-signature-fallback span{
-  font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
-  font-style:italic;font-weight:700;letter-spacing:.005em;
-  font-size:clamp(28px,5.8vw,76px);line-height:1;
-}
-.ll-signature-fallback svg{
-  width:clamp(38px,8vw,90px);height:auto;min-width:0;
-}
-
-/* Tighten the neighborhood around Let's connect. */
-main > #life{padding-bottom:6px}
-#life .life-group:last-child{margin-bottom:0}
-main > #contact{
-  padding:6px 0 6px;
-  margin:0;border:0;min-height:0;
-}
-#contact h2{margin:0 0 4px;min-height:0;padding-right:0}
-#contact > p{margin:0;line-height:1.38}
-#contact .academic-links{margin-top:6px;padding-top:6px;gap:8px 18px}
-
-/* Keep mobile compact but readable. */
-@media(max-width:600px){
-  .ll-intro{height:90px;min-height:0}
-  .ll-intro-copy{padding:4px 8px}
-  .ll-title{font-size:clamp(28px,8.8vw,39px)}
-  .ll-intro-copy p{font-size:12px}
-  .ll-signature{height:96px;min-height:0}
-  .ll-signature-fallback span{font-size:8vw}
-  .ll-signature-fallback svg{width:14vw}
-  .ll-intro + main > .hero{margin-top:6px}
-  main > #life{padding-bottom:4px}
-  main > #contact{padding:6px 0}
+main > #life {padding-bottom: 6px}
+#life .life-group:last-child {margin-bottom: 0}
+main > #contact {padding: 24px 0; margin: 0; border: 0; min-height: 0}
+#contact h2 {margin: 0 0 4px; min-height: 0; padding-right: 0}
+#contact > p {margin: 0; line-height: 1.5}
+#contact .academic-links {margin-top: 6px; padding-top: 6px; gap: 8px 18px}
+@media (max-width:600px) {
+  .ll-intro {height: 85.5px}
+  .ll-signature {height: 115.2px}
+  .ll-intro + main > .hero {margin-top: 3px}
+  main > #life {padding-bottom: 4px}
 }

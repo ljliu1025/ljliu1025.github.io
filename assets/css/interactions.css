@@ -13,3 +13,32 @@ html{scroll-behavior:smooth}
 .interaction-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:10px 20px;z-index:1300;box-shadow:0 5px 24px #0002}
 .interaction-toast[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.metric-card,.education-card,.project,.honor-card,.life-card,.cta{transition:none!important;transform:none!important}}
+#image-lightbox {padding: 60px 18px 16px; overflow: hidden}
+.lightbox-scroll {
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: safe center;
+  justify-content: safe center;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#image-lightbox .lightbox-scroll img {max-width: 100%; max-height: 100%; flex: none; cursor: zoom-in}
+#image-lightbox .lightbox-scroll.zoomed img {max-width: none; max-height: none; cursor: zoom-out}
+.lightbox-caption {text-align: center; max-width: 72ch; line-height: 1.35}
+.gallery-controls {gap: 12px; font-variant-numeric: tabular-nums}
+.gallery-controls button {font-size: 15px; padding: 5px 14px}
+#gallery-zoom {min-width: 76px; margin-left: 6px}
+#gallery-zoom[aria-pressed="true"] {background: #f2dcff; color: #382342}
+@media (max-width: 480px) {
+  #image-lightbox {padding-inline: 10px}
+  .gallery-controls {gap: 9px}
+  .gallery-controls button {padding-inline: 13px}
+}
+@media (max-height: 520px) {
+  #image-lightbox {padding-top: 8px; padding-inline: 55px}
+  .lightbox-caption {display:none}
+  .gallery-controls {margin-top: 8px}
+  .lightbox-close {right: 6px; top: 8px}
+}

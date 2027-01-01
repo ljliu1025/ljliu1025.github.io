@@ -1,11 +1,7 @@
-# V6.0 迁移说明
+# 更新现有 GitHub Pages 仓库
 
-1. 保留原仓库及提交历史。先创建 `v6-modular` 分支，或下载备份。
-2. 解压 V6.0 ZIP，将里面的文件和目录复制到仓库根目录（包括隐藏的 `.github`、`.gitignore`）。
-3. 确认新 `assets/images/` 中图片齐全后，删除根目录旧的 `honor*.jpg`、`project*.jpg`、`research*.png`、`portrait.jpg` 和旧 `life/`。不要删除 `.git`。
-4. 使用 GitHub Desktop 或 Git 提交所有新增、修改及删除操作。不要只上传 index.html。
-5. 合并到 main 后，Settings → Pages → Build and deployment 选择 Deploy from a branch → main → / (root) → Save。不要添加 `.nojekyll`。
-6. 等待 Pages 部署成功，打开网站检查照片、导航、语言切换、主题切换、筛选、画廊和论文链接。
-7. 如果部署失败，查看 Actions 中 Pages 构建日志；必要时回退该次提交。
-
-注意：直接双击源码 index.html 不会渲染 Liquid。可先打开独立预览 ZIP 中的 index.html（解压后保留 assets）。
+1. 在本地保留原有仓库和提交历史。解压后，先打开 `preview.html` 确认显示效果。
+2. 把解压目录中的项目文件放到仓库根目录，确保 `index.html`、`_config.yml`、`_layouts/`、`_includes/` 和 `assets/` 位于同一层。保留已有的 `.git/` 和自定义域名配置。
+3. 若使用覆盖复制，旧文件可能残留。新版已不再引用旧栏目、原竞赛现场图或单独的引用复制脚本。仅在已备份且确认没有其他页面使用后清理旧文件。
+4. 运行 `python3 scripts/check_site.py`，提交项目变更。发布入口使用 Jekyll 模板，直接双击 `index.html` 不会渲染页面。请勿添加 `.nojekyll`。
+5. 如继续使用原来的分支根目录发布方式，保留该设置。构建完成后，检查中英文切换、证书大图、作品集和邮箱复制。

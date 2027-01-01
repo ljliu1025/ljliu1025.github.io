@@ -1,0 +1,318 @@
+/* A lighter masthead and a centered navigation row. */
+header {
+  border: 0;
+  box-shadow: 0 4px 12px -4px rgb(57 34 79 / 15%), 0 2px 5px -3px rgb(57 34 79 / 10%);
+}
+body.dark header {
+  border: 0;
+  box-shadow: 0 4px 14px -4px rgb(8 4 17 / 40%), 0 2px 5px -3px rgb(8 4 17 / 24%);
+}
+header:not(.scrolled), body.dark header:not(.scrolled) {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.brand {justify-self: start; height: 40px; padding-right: 12px}
+.brand-avatar {width: 34px; height: 34px}
+.nav-tools {justify-self: end}
+@media (min-width: 901px) {
+  header nav {grid-template-columns: minmax(118px,1fr) auto minmax(118px,1fr)}
+  .brand {grid-row: 1; grid-column: 1}
+  .nav-links {grid-row: 1; grid-column: 2}
+  .nav-tools {grid-row: 1; grid-column: 3}
+}
+@media (min-width: 901px) and (max-width: 1020px) {
+  .nav-links a {font-size: 14px; padding-inline: 6px}
+  header nav {padding-inline: 16px; grid-template-columns: 1fr auto 1fr}
+}
+@media (max-width: 900px) {
+  header nav {padding-block: 5px 8px; row-gap: 1px}
+  .nav-links {gap: 3px}
+  .nav-links a {font-size: 14px; padding: 4px 7px}
+}
+@media (max-width: 565px) {
+  .nav-links a {font-size: 12px; padding: 4px 5px}
+  .nav-links {gap: 2px; justify-content: center}
+  header nav {padding-inline: 10px}
+  .nav-tools button {font-size: 13px; padding: 4px 11px}
+  #theme {width: 34px; height: 34px}
+  .brand-avatar {width: 30px; height: 30px}
+  .hero .portrait-wrap {max-width: 212px}
+  .hero .portrait-caption {text-align: center}
+  .back-top {right: 12px; bottom: 12px; width: 40px; height: 40px; line-height: 1; padding: 0}
+}
+@media (max-width: 455px) {
+  html[lang=en] .nav-links {max-width: 320px; margin-inline: auto}
+  html[lang=en] .nav-links a {padding-inline: 8px}
+  html[lang=zh-CN] .nav-links a {padding-inline: clamp(2px, 1.35vw, 6px)}
+}
+.academic-links a {color: #0864c3}
+#experience > .internship {row-gap: 6px}
+#experience .internship h3 {text-wrap: balance}
+html[lang=zh-CN] #experience .internship h3 {word-break: keep-all}
+#experience .internship .period {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+#experience .internship .outcome {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: left;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+body.dark #experience .internship .period,
+body.dark #experience .internship .outcome {color: #c7dad3}
+.campus-role {margin-top: 25px; font-size: 17px}
+.email-group {display: flex; align-items: center; gap: 10px}
+@media (max-width: 505px) {
+  .email-group {flex-basis: 100%}
+  .hero .portrait-caption {text-wrap: balance}
+}
+#copy-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--paper);
+  border-radius: 6px;
+
+}
+#copy-email svg {width: 15px; height: 15px}
+#copy-email:hover {color: var(--accent); background: var(--wash)}
+/* Competition certificates retain their full original aspect ratio. */
+#honors > h2 {margin-bottom: 12px}
+#honors .honor-gallery-title {margin-top: 30px; font-size: 21px}
+#honors #competition-title {margin-top: 0}
+.competition > p {margin-top: 4px; font-size: 14px; color: var(--muted)}
+.competition-filters button {font-size: 13px; border-radius: 6px}
+/* All four cards share one row. Narrow screens scroll inside the row. */
+.competition {position: relative}
+.competition .grid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  align-items: stretch;
+  gap: 0 14px;
+}
+.competition .project {min-width: 0; background: var(--paper)}
+.competition .project[hidden] {display: none}
+@supports (grid-template-rows: subgrid) {
+  .competition .grid {grid-template-rows: repeat(8, auto); grid-auto-flow: column}
+  .competition .project {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: subgrid;
+    grid-row: 1 / -1;
+  }
+  .competition .pad {
+    display: grid;
+    grid-row: 2 / -1;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+}
+.rail-controls:not([hidden]) {
+  display: flex;
+  gap: 8px;
+  position: absolute;
+  right: 0;
+  top: -3px;
+}
+.rail-controls button {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--paper);
+  font-size: 19px;
+  padding: 0;
+  line-height: 1;
+}
+.rail-controls button:not(:disabled):hover {background: var(--wash); color: var(--accent)}
+.rail-controls button:disabled {opacity: .4; cursor: default}
+@media (max-width: 995px) {
+  .competition .grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(238px, 83%, 302px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    padding-block: 5px 12px;
+  }
+  .competition .project {scroll-snap-align: start; box-shadow: none}
+}
+@media (min-width: 720px) and (max-width: 995px) {
+  .competition .grid {grid-auto-columns: calc((100% - 28px)/3)}
+}
+.competition .project-photo {
+  aspect-ratio: auto;
+  height: clamp(194px, 19vw, 218px);
+  padding: 10px;
+  background: linear-gradient(125deg, #f4ecff, #fcf9ff);
+  border-bottom: 1px solid var(--line);
+}
+.project:nth-child(even) .project-photo {background: linear-gradient(125deg, #fff1e9, #fffbf7)}
+body.dark .project .project-photo, body.dark .honor-photo {background: var(--wash)}
+.project-photo img {
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px #34204324);
+}
+.project-photo::after {
+  content: "↗︎";
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 15px;
+  font-variant-emoji: text;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  width: 24px;
+  line-height: 24px;
+  text-align: center;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.static-photo:focus-within {outline: 2px solid var(--accent); outline-offset: -3px}
+.project .pad {padding: 14px 13px}
+.project .pad > p:not([class]) {font-size: 14px; line-height: 1.55; margin: 3px 0 7px}
+.project .pad .project-competition {margin: 0 0 8px; line-height: 1.45; text-wrap: balance}
+.project .pad .project-meta {margin: 0 0 6px; font-size: 12px}
+.project .pad .project-snapshot {line-height: 1.55; margin: 5px 0 0}
+.project .project-award {margin: 0 0 5px; color: var(--accent); font-size: 11px; letter-spacing: .04em}
+.project h4 {margin: 0 0 8px; font-size: 16px; text-wrap: balance}
+.project h5 {font-size: 14px; margin: 12px 0 0}
+.project-competition, .project-meta {font-size: 13px}
+.project .project-snapshot {font-size: 12px; color: var(--muted)}
+.project-details {font-size: 14px; margin: 12px 0 0}
+.project-details p {color: var(--muted)}
+.honor-card h3 {font-size: 16px}
+.honor-card .honor-copy p {margin-bottom: 0}
+.honor-note {font-size: 14px; color: var(--muted)}
+@media (min-width: 951px) {.honor-wall {grid-template-columns: repeat(4, minmax(0,1fr))}}
+@media (max-width: 700px) {
+  .competition .project-photo {height: clamp(200px,57vw,228px)}
+  .competition-filters button {font-size: 12px; padding: 6px 9px}
+  .project .pad {padding: 14px}
+}
+/* Portfolio: one story and its results per tab. */
+.case-tabs {
+  display: flex;
+  gap: clamp(20px, 3.8vw, 46px);
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.case-tabs button {
+  position: relative;
+  padding: 8px 1px 11px;
+  border: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--muted);
+}
+.case-tabs button:hover, .case-tabs button[aria-selected="true"] {color: var(--accent)}
+.case-tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.case-panel {
+  --glow: #ebd9ff;
+  --highlight: #664592;
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 25px 50px;
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 90% 0%,var(--glow),transparent 60%), var(--paper);
+  box-shadow: 0 5px 16px #624c700a;
+}
+#case-wechat {--glow: #ffddec; --highlight: #9b3569}
+#case-campus {--glow: #e9f7c6; --highlight: #456329}
+body.dark #case-creator {--glow: #553d70; --highlight: #dbc2ff}
+body.dark #case-wechat {--glow: #643c51; --highlight: #ffbed9}
+body.dark #case-campus {--glow: #384f35; --highlight: #cde997}
+.case-panel[hidden] {display: none}
+.case-story h3 {font-size: clamp(21px,2.2vw,27px); line-height: 1.34; margin: 8px 0 12px; text-wrap: balance}
+.case-story p {margin: 0; font-size: 15px; line-height: 1.8}
+.case-story .case-role {font-size: 13px; font-weight: 600; color: var(--highlight)}
+.case-highlight {display: grid; justify-items: center; gap: 10px; text-align: center}
+.case-highlight strong {font-size: clamp(48px, 5.2vw, 68px); line-height: 1.1; color: var(--highlight); letter-spacing: -.045em}
+.case-highlight span {font-size: 14px; max-width: 28ch; text-wrap: balance; line-height: 1.55}
+.case-stats {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.case-stats div {display: flex; flex-direction: column; gap: 6px; padding-inline: clamp(12px, 3vw, 38px)}
+.case-stats div:first-child {padding-left: 0}
+.case-stats div:last-child {padding-right: 0}
+.case-stats div + div {border-left: 1px solid var(--line)}
+.case-stats dt {font-size: 13px; color: var(--muted); line-height: 1.5; text-wrap: pretty}
+.case-stats dd {order: -1; margin: 0; font-size: 26px; font-weight: 700; line-height: 1.18; font-variant-numeric: tabular-nums}
+@media (max-width: 700px) {
+  .case-tabs {gap: 10px; justify-content: space-between}
+  .case-tabs button {font-size: clamp(12px,3.35vw,14px); text-wrap: balance}
+  .case-panel {grid-template-columns: 1fr; gap: 18px; padding: 19px}
+  .case-story p {font-size: 14px}
+  .case-story h3 {margin-block: 6px 10px}
+  .case-highlight {display: flex; text-align: left; gap: 18px}
+  .case-highlight strong {font-size: clamp(32px,8.6vw,46px); white-space: nowrap}
+  .case-highlight span {font-size: 13px}
+  .case-stats {grid-template-columns: 1fr; gap: 12px; padding-top: 15px}
+  .case-stats div {flex-direction: row; align-items: center; gap: 12px; padding: 0}
+  .case-stats div + div {border-left: 0}
+  .case-stats dt {font-size: 12px}
+  .case-stats dd {min-width: 76px; font-size: 18px}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case-panel:not([hidden]) {animation: show-case .22s ease-out}
+  @keyframes show-case {from {opacity: .55; transform: translateY(4px)}}
+}
+
+/* Preserve the photo size, type sizes, line heights and side insets. */
+.hero {padding-block: var(--profile-pad,clamp(12px,2vw,24px))}
+#education {position: relative}
+#education > #about {position: absolute; top: 0; left: 0}
+@media (max-width: 760px) {
+  /* On stacked layouts the outer padding alone can be less than 7% of the
+     card height. Share only the remainder between existing vertical gaps. */
+  .hero {
+    --gap-cut: var(--profile-gap-cut, 0px);
+    row-gap: calc(22px - var(--gap-cut));
+  }
+  .hero .portrait-wrap {padding-top: calc(12px - var(--gap-cut))}
+  .hero .portrait-caption {margin-top: calc(10px - var(--gap-cut))}
+  .hero h1 {margin-block: calc(18px - var(--gap-cut))}
+  .hero p {margin-bottom: calc(14px - var(--gap-cut))}
+  .hero .academic-links {
+    margin-top: calc(20px - var(--gap-cut));
+    padding-top: calc(14px - var(--gap-cut));
+  }
+}
+@media (max-width: 420px) {
+  .metrics-compact b {font-size: 19.5px}
+  .metrics-compact span {font-size: 11px}
+  .metrics-compact > div {padding-inline: 10px}
+}
+@media (max-width: 365px) {
+  html[lang=zh-CN] .nav-links {gap: 2px}
+  html[lang=zh-CN] .nav-links a {padding-inline: clamp(2px, calc(7vw - 20px), 5px)}
+  html[lang=en] .nav-links a {padding-inline: 7px}
+}

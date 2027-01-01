@@ -1,9 +1,10 @@
-title: "Homepage - Luojie Liu"
-avatar: /assets/images/avatar.jpg
+title: "Luojie Liu | Product & Operations Portfolio"
+avatar: assets/images/avatar.jpg
 url: "https://ljliu1025.github.io"
 baseurl: ""
 markdown: kramdown
 exclude:
+  - preview.html
   - scripts
   - Gemfile
   - Gemfile.lock

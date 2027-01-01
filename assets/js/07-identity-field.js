@@ -17,7 +17,7 @@
       "FINANCIAL MODELING", "DATA PROCESSING", "FORECASTING", "PAPER WRITING",
       "HOSTING & EVENTS", "MUSIC & PERFORMING ARTS", "PUBLIC SPEAKING",
       "CONTENT OPERATIONS", "PRODUCT OPERATIONS", "CAMPUS LEADERSHIP",
-      "CURIOSITY", "EXPLORATION", "COLLABORATION"
+      "CURIOSITY", "USER INTERVIEWS", "PRODUCT DESIGN", "A/B TESTING", "COLLABORATION"
     ],
     zh: [
       "东北大学", "信息管理与信息系统", "国家级金奖", "国家级一等奖", "国家级二等奖",
@@ -25,7 +25,7 @@
       "央视总台端午特别节目", "诗歌散文朗诵", "校园十佳歌手大赛", "志愿服务", "市场分析",
       "合作演化", "复杂网络", "博弈论", "平台经济", "集体决策", "社会学习",
       "财务建模", "数据处理", "结果预测", "论文撰写", "舞台与主持", "音乐与艺术",
-      "演讲与表达", "内容运营", "产品运营", "校园与学生工作", "好奇心", "探索", "协作"
+      "演讲与表达", "内容运营", "产品运营", "校园与学生工作", "好奇心", "用户访谈", "产品设计", "A/B 测试", "协作"
     ]
     // Personality: add your own verified traits to both arrays.
   };
@@ -78,7 +78,10 @@
       document.addEventListener("visibilitychange",()=>{
         if(document.hidden)this.sleep();else{this.request();this.scheduleRain();}
       });
-      this.build();if(document.fonts)document.fonts.ready.then(()=>this.build());
+      this.build();if(document.fonts){
+        document.fonts.ready.then(()=>this.build());
+        document.fonts.addEventListener?.("loadingdone",()=>this.build());
+      }
     }
     readPalette(){
       const s=getComputedStyle(this.el);
@@ -155,7 +158,11 @@
     buildText(){
       const chinese=lang()==="zh", words=PERSONAL[lang()];
       this.stepX=chinese?13:7.5;this.stepY=13;
-      this.font=chinese?'11px "Noto Sans SC", "Microsoft YaHei", sans-serif':'11px ui-monospace, SFMono-Regular, Consolas, monospace';
+      this.font='11px '+getComputedStyle(this.el).fontFamily;
+      // Keep the animated field clear behind the motto, including after a language change.
+      const title = this.el.querySelector(".ll-title").getBoundingClientRect();
+      this.clearWidth = title.width/2;
+      this.clearHeight = title.height/2;
       const cols=Math.ceil(this.w/this.stepX)+1, rows=Math.ceil(this.h/this.stepY);
       for(let j=0;j<rows;j++){
         let line="", k=(j*7)%words.length;
@@ -173,20 +180,25 @@
       const mask=document.createElement("canvas");mask.width=this.w;mask.height=this.h;
       const m=mask.getContext("2d");
       m.fillStyle="#fff";
-      const maxH=this.h*.68, icon=Math.min(this.w*.16,maxH);
-      const gap=Math.max(8,this.w*.028), avail=this.w*.92-icon-gap;
-      let fontSize=Math.min(this.h*.60,this.w*.15);
-      const font=()=>`italic 700 ${fontSize}px "Palatino Linotype", "Book Antiqua", Georgia, serif`;
+      const word = this.el.querySelector(".ll-signature-fallback span").textContent.trim();
+      const style = getComputedStyle(this.el);
+      const maxH=this.h*.63, icon=Math.min(this.w*.145,maxH);
+      // Keep the mobile wordmark clear of the fixed back-to-top control.
+      const gap=clamp(this.w*.02,10,28);
+      const avail=Math.min(this.w*.8, Math.max(145,this.w-124))-icon-gap;
+      let fontSize=Math.min(this.h*.60,this.w*.14);
+      const font=()=>`${style.fontWeight} ${fontSize}px ${style.fontFamily}`;
       m.font=font();
-      const measured=m.measureText("Luojie Liu").width;
+      const measured=m.measureText(word).width;
       if(measured>avail){fontSize*=avail/measured;m.font=font();}
-      const tw=m.measureText("Luojie Liu").width;
-      const left=(this.w-icon-gap-tw)/2,cy=this.h*.48;
+      const metrics=m.measureText(word),tw=metrics.width;
+      const left=(this.w-icon-gap-tw)/2,cy=this.h*.5;
       m.save();m.translate(left,cy-icon/2);m.scale(icon/160,icon/160);
       m.fill(new Path2D(LOGO),"evenodd");m.restore();
-      m.textBaseline="middle";m.fillText("Luojie Liu",left+icon+gap,cy);
+      const baseline=cy+(metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)/2;
+      m.fillText(word,left+icon+gap,baseline);
       const data=m.getImageData(0,0,this.w,this.h).data;
-      this.stepX=this.stepY=clamp(this.w/205,3.2,9);
+      this.stepX=this.stepY=clamp(fontSize/23,1.45,4.8);
       for(let y=this.stepY/2;y<this.h;y+=this.stepY){
         for(let x=this.stepX/2;x<this.w;x+=this.stepX){
           const a=data[(Math.floor(y)*this.w+Math.floor(x))*4+3]/255;
@@ -272,8 +284,11 @@
         const breath=.5+.5*Math.sin(t*TAU/FX.breathPeriod+p.x*.008+p.y*.013+p.r*.8);
         const scan=staticMode?0:Math.exp(-(((p.x-scanX)/78)**2))*.065;
         if(this.kind==="intro"){
-          if(e>.035&&p.ch!==" "){
-            c.fillStyle=`rgba(${p.r>.89?pal.alt:pal.wave},${Math.min(1,e)*pal.gain})`;
+          const safeX=clamp((Math.abs(x-this.w/2)-this.clearWidth+14)/38,0,1);
+          const safeY=clamp((Math.abs(y-this.h/2)-this.clearHeight+10)/17,0,1);
+          const strength=e*Math.max(safeX,safeY);
+          if(strength>.035&&p.ch!==" "){
+            c.fillStyle=`rgba(${p.r>.89?pal.alt:pal.wave},${Math.min(1,strength)*pal.gain})`;
             c.fillText(p.ch,x,y);
           }else if(p.r<.17){
             c.fillStyle=`rgba(${pal.idle},${.045+breath*.055+p.r*.22})`;c.fillText(p.quiet,x,y);
@@ -281,8 +296,8 @@
         }else{
           const a=p.a,mark=a>.10;
           // Background is a complete, normally almost invisible lattice, so a trail can cross empty space.
-          const opacity=mark?(.18+breath*.13+scan+(1-(.18+breath*.13+scan))*e)*Math.max(.55,a):(.015+breath*.014+(p.r>.96?.035:0)+e*.48);
-          const size=mark?this.stepX*(.16+breath*.055+e*.145)*Math.max(.55,a):this.stepX*(.055+breath*.012+e*.115);
+          const opacity=mark?(.55+breath*.15+scan+(1-(.55+breath*.15+scan))*e)*Math.max(.55,a):(.015+breath*.014+(p.r>.96?.035:0)+e*.48);
+          const size=mark?this.stepX*(.30+breath*.04+e*.095)*Math.max(.55,a):this.stepX*(.055+breath*.012+e*.115);
           if(opacity<.018)continue;
           const color=e>.13?(mark&&p.r>.95?pal.glint:pal.wave):pal.dot;
           c.fillStyle=`rgba(${color},${Math.min(1,opacity*pal.gain)})`;
@@ -296,7 +311,7 @@
     }
   }
   const fields=[...document.querySelectorAll("[data-ll-field]")].map(el=>new IdentityField(el));
-  new MutationObserver(()=>fields.forEach(f=>{if(f.ctx&&f.kind==="intro")f.build();}))
+  new MutationObserver(()=>fields.forEach(f=>{if(f.ctx && f.kind==="intro")f.build();}))
     .observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   new MutationObserver(()=>fields.forEach(f=>{if(f.ctx)f.refreshTheme();}))
     .observe(document.body,{attributes:true,attributeFilter:["class"]});
